@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn to Code — Start Your Journey Today</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #ffffff; min-height: 100vh;">
+
+  <div style="max-width: 860px; margin: 0 auto; padding: 48px 24px;">
+
+    <!-- Brand -->
+    <div style="text-align: center; margin-bottom: 36px;">
+      <span style="font-size: 22px; font-weight: 800; color: #818cf8; letter-spacing: -0.5px;">Code</span><span style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">Launch</span>
+    </div>
+
+    <!-- Hero Image -->
+    <div style="border-radius: 18px; overflow: hidden; box-shadow: 0 24px 64px rgba(99,102,241,0.25); margin-bottom: 44px;">
+      <img
+        src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=860&q=80"
+        alt="Person learning to code on a laptop"
+        style="width: 100%; max-height: 360px; object-fit: cover; display: block;"
+      >
+    </div>
+
+    <!-- Headline -->
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h1 style="font-size: 44px; font-weight: 900; margin: 0 0 16px; line-height: 1.1; letter-spacing: -1px;">
+        Build Real Apps<br><span style="color: #818cf8;">Without Wasting Years</span><br>on Tutorials
+      </h1>
+      <p style="font-size: 19px; color: #94a3b8; margin: 0 auto; max-width: 580px; line-height: 1.7;">
+        We cut through the noise so you skip the confusion and build things that actually work — starting day one. No CS degree. No experience needed.
+      </p>
+    </div>
+
+    <!-- Stats Row -->
+    <div style="display: flex; justify-content: center; gap: 48px; margin-bottom: 48px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #818cf8;">100%</div>
+        <div style="font-size: 13px; color: #64748b; margin-top: 4px;">Beginner Friendly</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #818cf8;">Project-Based</div>
+        <div style="font-size: 13px; color: #64748b; margin-top: 4px;">Learning Approach</div>
+      </div>
+      <div style="text-align: center;">
+        <div style="font-size: 30px; font-weight: 800; color: #818cf8;">Free</div>
+        <div style="font-size: 13px; color: #64748b; margin-top: 4px;">Early Access</div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div style="background: #1e293b; border-radius: 20px; padding: 44px 40px; max-width: 460px; margin: 0 auto; box-shadow: 0 16px 48px rgba(0,0,0,0.4);">
+
+      <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; text-align: center;">Reserve Your Free Spot</h2>
+      <p style="margin: 0 0 28px; color: #64748b; font-size: 14px; text-align: center;">Be first in line when we launch.</p>
+
+      <form id="captureForm" onsubmit="handleSubmit(event)">
+
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="Your Full Name"
+          required
+          style="display: block; width: 100%; padding: 14px 16px; margin-bottom: 12px; border-radius: 10px; border: 1.5px solid #334155; background: #0f172a; color: #ffffff; font-size: 15px; box-sizing: border-box; outline: none; font-family: inherit;"
+        >
+
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Your Email Address"
+          required
+          style="display: block; width: 100%; padding: 14px 16px; margin-bottom: 20px; border-radius: 10px; border: 1.5px solid #334155; background: #0f172a; color: #ffffff; font-size: 15px; box-sizing: border-box; outline: none; font-family: inherit;"
+        >
+
+        <button
+          type="submit"
+          id="submitBtn"
+          style="display: block; width: 100%; padding: 16px; border-radius: 10px; border: none; background: #6366f1; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit;"
+          onmouseover="this.style.background='#4f46e5'"
+          onmouseout="this.style.background='#6366f1'"
+        >
+          Get Early Access &rarr;
+        </button>
+
+      </form>
+
+      <!-- Success State -->
+      <div id="successMsg" style="display: none; text-align: center; padding: 12px 0;">
+        <div style="font-size: 48px; margin-bottom: 12px;">&#127881;</div>
+        <h3 style="margin: 0 0 8px; color: #4ade80; font-size: 20px;">You're on the list!</h3>
+        <p style="margin: 0; color: #64748b; font-size: 14px;">We'll reach out as soon as we launch. Get ready to code.</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorMsg" style="display: none; margin-top: 14px; padding: 12px 16px; background: #450a0a; border-radius: 8px; color: #f87171; font-size: 13px; text-align: center;"></div>
+
+      <p style="margin: 20px 0 0; font-size: 12px; color: #475569; text-align: center;">
+        No spam, ever. Unsubscribe anytime.
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <p style="text-align: center; margin: 48px 0 0; font-size: 12px; color: #334155;">
+      &copy; 2025 CodeLaunch. All rights reserved.
+    </p>
+
+  </div>
+
+  <script>
+    var API_KEY = 'svwejv2w8sd368yhsb9uah5m899hed1g';
+    var LIST_NAME = 'lawrenceNew';
+
+    async function getCampaignId() {
+      var res = await fetch(
+        'https://api.getresponse.com/v3/campaigns?query[name]=' + encodeURIComponent(LIST_NAME),
+        {
+          headers: {
+            'X-Auth-Token': 'api-key ' + API_KEY,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+      var data = await res.json();
+      if (data && data.length > 0) {
+        return data[0].campaignId;
+      }
+      throw new Error('Could not find the mailing list. Please contact support.');
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+
+      var btn = document.getElementById('submitBtn');
+      var errorMsg = document.getElementById('errorMsg');
+      var successMsg = document.getElementById('successMsg');
+      var form = document.getElementById('captureForm');
+
+      var name = document.getElementById('nameInput').value.trim();
+      var email = document.getElementById('emailInput').value.trim();
+
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+      errorMsg.style.display = 'none';
+
+      try {
+        var campaignId = await getCampaignId();
+
+        var res = await fetch('https://api.getresponse.com/v3/contacts', {
+          method: 'POST',
+          headers: {
+            'X-Auth-Token': 'api-key ' + API_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            campaign: { campaignId: campaignId }
+          })
+        });
+
+        if (res.status === 202) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          var err = await res.json();
+          throw new Error(err.message || 'Something went wrong. Please try again.');
+        }
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+        btn.textContent = 'Get Early Access \u2192';
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn to Code — CodeLaunch</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fafaf9;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Left column */
+    .left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+      max-width: 600px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 44px 48px;
+      box-shadow: 0 8px 48px rgba(0, 0, 0, 0.10);
+      border: 1px solid #e7e5e4;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 56px;
+      color: #1c1917;
+    }
+
+    .brand span { color: #ea580c; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ea580c;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      background: #ea580c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      color: #1c1917;
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: #ea580c;
+    }
+
+    .sub {
+      font-size: 17px;
+      color: #78716c;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      max-width: 440px;
+    }
+
+    /* Form */
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1.5px solid #e7e5e4;
+      background: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      color: #1c1917;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder { color: #a8a29e; }
+
+    input:focus { border-color: #ea580c; }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #ea580c;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.1px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover { background: #c2410c; }
+    button[type="submit"]:active { transform: scale(0.98); }
+    button[type="submit"]:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #a8a29e;
+    }
+
+    /* Perks */
+    .perks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #57534e;
+    }
+
+    .perk-icon {
+      width: 24px;
+      height: 24px;
+      background: #fff7ed;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      color: #ea580c;
+      font-weight: 700;
+    }
+
+    /* Success / Error */
+    #successMsg {
+      display: none;
+      padding: 24px 0 8px;
+    }
+
+    #successMsg h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ea580c;
+      margin-bottom: 8px;
+    }
+
+    #successMsg p {
+      font-size: 15px;
+      color: #78716c;
+      line-height: 1.65;
+    }
+
+    #errorMsg {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      color: #dc2626;
+      font-size: 13px;
+    }
+
+    /* Right column — photo */
+    .right {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .right-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #fafaf9 0%, transparent 12%);
+    }
+
+    /* Quote badge */
+    .badge {
+      position: absolute;
+      bottom: 48px;
+      left: 32px;
+      right: 32px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .badge p {
+      font-size: 14px;
+      color: #292524;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .badge-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .badge-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    .badge-title {
+      font-size: 12px;
+      color: #a8a29e;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .left { max-width: 100%; padding: 32px 20px; }
+      .card { padding: 36px 28px; }
+      .right { min-height: 320px; }
+      h1 { font-size: 34px; }
+      .form-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left: Copy + Form -->
+  <div class="left">
+    <div class="card">
+      <div class="brand">Code<span>Launch</span></div>
+
+      <div class="eyebrow">
+        <div class="eyebrow-dot"></div>
+        Now Accepting Signups
+      </div>
+
+      <h1>Build Real Projects and <em>Start Earning</em> as a Developer</h1>
+
+      <p class="sub">
+        Stop watching tutorials that go nowhere. CodeLaunch gives you real, portfolio-worthy projects and the skills employers actually pay for — so you can start earning sooner than you think.
+      </p>
+
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-icon">&#10003;</div>
+          Build a portfolio that gets you hired
+        </div>
+        <div class="perk">
+          <div class="perk-icon">&#10003;</div>
+          Learn skills employers are paying for right now
+        </div>
+        <div class="perk">
+          <div class="perk-icon">&#10003;</div>
+          Go at your own pace — no deadlines, no pressure
+        </div>
+      </div>
+
+      <form id="captureForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" id="nameInput" placeholder="Your full name" required>
+        </div>
+        <div class="form-row">
+          <input type="email" id="emailInput" placeholder="Your email address" required>
+        </div>
+        <button type="submit" id="submitBtn">Get Free Early Access &rarr;</button>
+      </form>
+
+      <div id="successMsg">
+        <h3>You're in — welcome aboard!</h3>
+        <p>We'll email you the moment CodeLaunch goes live. Your developer era starts now.</p>
+      </div>
+
+      <div id="errorMsg"></div>
+
+      <p class="disclaimer">No spam, ever. Unsubscribe any time.</p>
+    </div>
+  </div>
+
+  <!-- Right: Photo -->
+  <div class="right">
+    <img
+      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&q=80"
+      alt="Developers working together"
+    >
+    <div class="right-overlay"></div>
+
+    <div class="badge">
+      <p>"I landed my first freelance client 3 months after I started learning to code. Best decision I ever made."</p>
+      <div class="badge-author">
+        <div class="badge-avatar">MR</div>
+        <div>
+          <div class="badge-name">Marcus R.</div>
+          <div class="badge-title">Freelance Developer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_KEY = 'svwejv2w8sd368yhsb9uah5m899hed1g';
+    var LIST_NAME = 'lawrenceNew';
+
+    async function getCampaignId() {
+      var res = await fetch(
+        'https://api.getresponse.com/v3/campaigns?query[name]=' + encodeURIComponent(LIST_NAME),
+        {
+          headers: {
+            'X-Auth-Token': 'api-key ' + API_KEY,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+      var data = await res.json();
+      if (data && data.length > 0) {
+        return data[0].campaignId;
+      }
+      throw new Error('Could not find the mailing list. Please contact support.');
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+
+      var btn = document.getElementById('submitBtn');
+      var errorMsg = document.getElementById('errorMsg');
+      var successMsg = document.getElementById('successMsg');
+      var form = document.getElementById('captureForm');
+
+      var name = document.getElementById('nameInput').value.trim();
+      var email = document.getElementById('emailInput').value.trim();
+
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+      errorMsg.style.display = 'none';
+
+      try {
+        var campaignId = await getCampaignId();
+
+        var res = await fetch('https://api.getresponse.com/v3/contacts', {
+          method: 'POST',
+          headers: {
+            'X-Auth-Token': 'api-key ' + API_KEY,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            campaign: { campaignId: campaignId }
+          })
+        });
+
+        if (res.status === 202) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          var err = await res.json();
+          throw new Error(err.message || 'Something went wrong. Please try again.');
+        }
+      } catch (err) {
+        errorMsg.textContent = err.message;
+        errorMsg.style.display = 'block';
+        btn.textContent = 'Get Free Early Access \u2192';
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
